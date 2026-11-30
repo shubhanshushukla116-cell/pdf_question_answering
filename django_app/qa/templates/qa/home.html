@@ -1,0 +1,63 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI PDF Chatbot</title>
+    <link rel="stylesheet" href="{% static 'qa/style.css' %}">
+</head>
+
+<body>
+
+<header class="header">
+    <h1>AI PDF Question Answering System</h1>
+    <p>Upload your document and get answers instantly</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>📄 Upload PDF Document</h2>
+
+        <form action="/upload/" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="file" name="pdf_file" accept=".pdf" required>
+            <button type="submit">Upload PDF</button>
+        </form>
+
+        {% if success %}
+            <p class="success">{{ success }}</p>
+            <p>Uploaded file: {{ filename }}</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>💬 Ask Questions</h2>
+
+        <form action="/ask/" method="POST">
+            {% csrf_token %}
+            <input type="text" name="question"
+                   placeholder="Ask something about your PDF..." required>
+            <button type="submit">Get Answer</button>
+        </form>
+
+        {% if answer %}
+            <div class="answer">
+                <h3>Answer</h3>
+                <p>{{ answer }}</p>
+            </div>
+        {% endif %}
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+    </div>
+
+</div>
+
+<footer class="footer">
+    <p>AI PDF Chatbot | Built with Django, FastAPI and NLP</p>
+</footer>
+
+</body>
+</html>
